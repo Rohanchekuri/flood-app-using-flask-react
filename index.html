@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flood Risk Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+        }
+        button {
+            background-color: #00BFA6;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #008C76;
+        }
+        .result {
+            margin-top: 30px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌊 Flood Prediction System</h1>
+    <form method="POST" action="/">
+        <label>Enter Location:</label>
+        <input type="text" name="location" required>
+        <button type="submit">Predict Flood Risk</button>
+    </form>
+
+    {% if risk %}
+    <div class="result">
+        <p><strong>Location:</strong> {{ location }}</p>
+        <p><strong>Rainfall:</strong> {{ rainfall }} mm</p>
+        <p><strong>Temperature:</strong> {{ temperature }} °C</p>
+        <p><strong>Flood Risk:</strong> {{ risk }}</p>
+
+        {% if risk == "High" %}
+        <p style="color: yellow;">⚠️ Warning: High Flood Risk!</p>
+        <audio autoplay>
+    <source src="{{ url_for('static', filename='warning.mp3') }}" type="audio/mpeg">
+</audio>
+
+        {% endif %}
+    </div>
+    {% endif %}
+</body>
+</html>
